@@ -5,27 +5,47 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
 const pageById=new Map(D.pages.map(p=>[p.id,p]));
 const groups=new Map(D.groups.map(g=>[g.id,g]));
-const desc=['DBMS, schema, ba tầng và độc lập dữ liệu.','Entity, attribute, cardinality và Chen notation.','Subclass, total/partial và category.','Từ ER/EER đến PK, FK và semantic constraints.','Selection, projection, join và division.','SQL căn bản đến T-SQL: 18 bài chi tiết theo 157 slide.','Bao đóng, candidate keys, 3NF và BCNF.','Block, file organization, B+ tree và chi phí I/O.'];
 let saved={done:[],quiz:{},last:'home'};
 try{saved={...saved,...JSON.parse(localStorage.getItem('db-lab-v1')||'{}')};}catch{}
 if(!Array.isArray(saved.done))saved.done=[];
 if(!saved.quiz||typeof saved.quiz!=='object')saved.quiz={};
 function persist(){try{localStorage.setItem('db-lab-v1',JSON.stringify(saved));}catch{}}
 function toast(s){$('#toast').textContent=s;$('#toast').style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('#toast').style.display='none',2500);}
-function progress(){const n=D.groups.slice(0,8).filter(g=>saved.done.includes(g.guide)).length;$('#progress-text').textContent=`${n} / 8`;$('#progress-bar').style.width=`${n/8*100}%`;}
-function navigation(route){
- $('#chapters').innerHTML=D.groups.slice(0,8).map((g,i)=>`<a href="#${g.guide}" class="${route===g.guide||route.startsWith(g.id+'-')||(g.id==='c6'&&(route.startsWith('sql-')))?'active':''}"><span class="chapter-num">${String(i+1).padStart(2,'0')}</span><span>${esc(g.title)}</span>${saved.done.includes(g.guide)?'<span class="done-dot">✓</span>':''}</a>`).join('');
- const extra=[['guide-6','SQL chi tiết · 18 bài mới'],['guide-final','Ôn cuối kỳ & lộ trình'],['guide-advanced','Security & Advanced'],['lab-1','Bắt đầu thực hành'],['lab-3','40 bài SQL có lời giải'],['lab-6','Anime capstone']];
- $('#extras').innerHTML=extra.map(([id,title])=>`<a href="#${id}" class="${route===id?'active':''}">${esc(title)}</a>`).join('');
- $$('.main-nav a').forEach(a=>a.classList.toggle('active',a.dataset.nav===route));progress();
+const study = HK261.create({ data: D.study, saved, persist, esc, content: $('#main') });
+const studyTopics = new Map(D.study.lessons.map(lesson => [lesson.id, lesson]));
+const legacyChapters = { c1: 1, c2: 2, c3: 2, c4: 3, c5: 3, c6: 4, c7: 5, c8: 6 };
+function progress() {
+ const count = study.countDone(), total = study.lessons.length;
+ $('#progress-text').textContent = count + ' / ' + total;
+ $('#progress-bar').style.width = (count / total * 100) + '%';
 }
-function home(){
- $('#main').dataset.ready='true';
- const previous=pageById.has(saved.last)?saved.last:'guide-1';
- $('#main').innerHTML=`<section class="hero"><div><div class="eyebrow">TỪ NỀN TẢNG ĐẾN THỰC HÀNH</div><h1>Hiểu dữ liệu.<br><em>Làm chủ Database.</em></h1><p>Một góc học tập bằng tiếng Việt: đọc sâu lý thuyết, nhìn rõ từng ví dụ và tự tay kiểm chứng bằng SQL.</p><div class="hero-actions"><a class="button primary" href="#${previous}">${previous==='guide-1'?'Bắt đầu học':'Tiếp tục bài học'} <span>↗</span></a><a class="button" href="#workshop">Mở xưởng tương tác <span>→</span></a></div></div><div class="hero-art" aria-label="Minh họa hai bảng và truy vấn SQL"><div class="hero-board"><div class="board-top"><span><i class="board-dot"></i> A LITTLE STRUCTURE. A LOT OF CLARITY.</span><span>01 / 08</span></div><div class="schema-mini"><div class="mini-card"><strong>EMPLOYEE</strong><div><b>PK</b> Ssn<br>Fname<br><b>FK</b> Dno</div></div><div class="mini-link">⟶</div><div class="mini-card"><strong>DEPARTMENT</strong><div><b>PK</b> Dnumber<br>Dname<br>Mgr_ssn</div></div></div><div class="board-code"><span class="kw">SELECT</span> e.Fname, d.Dname<br><span class="kw">FROM</span> EMPLOYEE e<br><span class="kw">JOIN</span> DEPARTMENT d <span class="kw">ON</span> e.Dno = d.Dnumber;</div></div><div class="floating-chip"><span>●</span> Đọc → thử → hiểu vì sao</div></div></section>
- <section class="stats" aria-label="Nội dung project"><div class="stat"><strong>08 + 01</strong><span>Chương nền tảng & tổng ôn</span></div><div class="stat"><strong>40</strong><span>Bài SQL có kết quả đối chiếu</span></div><div class="stat"><strong>50</strong><span>Câu tự luyện có giải thích</span></div><div class="stat"><strong>100%</strong><span>Nội dung chạy offline</span></div></section>
- <a class="course-banner" href="#guide-6"><div><small>KHÓA SQL MỞ RỘNG · 4A + 4B</small><h2>Đọc sâu SQL. Tự tay kiểm chứng.</h2><p>18 bài · 157 slide được đối chiếu · 43 ví dụ chạy ngay trong bài · 20 bài tổng hợp · SQL Server lab</p></div><span>Vào học →</span></a><section><div class="section-head"><div><h2>Lộ trình của bạn</h2><p>Đi từ câu hỏi “vì sao” đến khả năng tự thiết kế và truy vấn.</p></div><a href="#guide-final">Xem kế hoạch ôn thi →</a></div><div class="chapters-grid">${D.groups.slice(0,8).map((g,i)=>`<a class="chapter-card" href="#${g.guide}"><div class="card-top"><span>CHƯƠNG ${String(i+1).padStart(2,'0')}</span><span class="card-tag">${saved.done.includes(g.guide)?'ĐÃ HỌC':'CORE'}</span></div><h3>${esc(g.title)}</h3><p>${desc[i]}</p><div class="card-bottom"><span>${g.sourcePages} phần tài liệu gốc</span><span>Khám phá ↗</span></div></a>`).join('')}</div></section>
- <div class="home-bottom"><div class="feature-card"><div><small>HỌC BẰNG CÁCH LÀM</small><h3>Biến lý thuyết thành kết quả</h3><p>SQL chạy thật · Bao đóng & khóa · Storage · JOIN</p></div><a href="#workshop" aria-label="Mở công cụ tương tác">↗</a></div><div class="feature-card"><div><small>TỰ KIỂM TRA KIẾN THỨC</small><h3>Không chỉ nhớ đáp án</h3><p>50 câu hỏi, giải thích và bộ lọc theo chủ đề.</p></div><a href="#quiz" aria-label="Mở bộ câu hỏi">↗</a></div></div><div class="source-note">Nhập đủ <b>9 file Markdown · ${D.manifest.reduce((n,x)=>n+x.lines,0).toLocaleString('vi-VN')} dòng</b>. Tài liệu ôn do người dùng cung cấp; xem <a href="#editorial">chú giải, dialect và phạm vi kiểm chứng</a>.</div>`;
+function navigation(route) {
+ const page = pageById.get(route);
+ const topic = studyTopics.get(page?.studyTopic);
+ const chapter = topic?.chapter ?? legacyChapters[page?.group] ?? Number(route.match(/^chapter-([1-7])$/)?.[1]);
+ $('#chapters').innerHTML = D.study.chapters.map(entry => {
+  const active = chapter === entry.number;
+  const done = study.chapterLessons(entry.number).every(lesson => saved.done.includes(study.lessonRoute(lesson.id)));
+  return '<a href="#chapter-' + entry.number + '" class="' + (active ? 'active' : '') + '"' +
+    (active ? ' aria-current="location"' : '') + '><span class="chapter-num">0' + entry.number +
+    '</span><span>' + esc(entry.title) + '</span><small class="chapter-nav-count">' +
+    (done ? '✓' : study.weight(entry.number)) + '</small></a>';
+ }).join('');
+ const extras = [['workshop','Xưởng tương tác'],['guide-6','Khóa SQL · 18 bài'],['hk-revision','Bẫy khi thi & 2 tờ A4'],
+   ['guide-final','Thư viện CO2013']];
+ $('#extras').innerHTML = extras.map(([id, title]) => {
+  const active = route === id || route.startsWith(id + '/');
+  return '<a href="#' + id + '" class="' + (active ? 'active' : '') + '">' + esc(title) + '</a>';
+ }).join('');
+ $$('.main-nav a').forEach(link => {
+  const id = link.dataset.nav;
+  const active = route === id || route.startsWith(id + '/') || (id === 'practice' && route === 'quiz') ||
+    (id === 'map' && (!!topic || route.startsWith('chapter-')));
+  link.classList.toggle('active', active);
+  if (active) link.setAttribute('aria-current', 'location');
+  else link.removeAttribute('aria-current');
+ });
+ progress();
 }
 function slug(s){return s.toLowerCase().replace(/<[^>]*>/g,'').replace(/[^\p{L}\p{N}\s_-]/gu,'').trim().replace(/\s+/g,'-');}
 function markdownHTML(source){
@@ -51,8 +71,20 @@ function markdownHTML(source){
 let routeEpoch=0;
 async function readPage(p,epoch){
  const g=groups.get(p.group),isSource=p.kind==='source';
- $('#main').innerHTML=`<div class="page-header"><div class="eyebrow">${isSource?'TÀI LIỆU ĐẦY ĐỦ · '+esc(g?.file||''):'HƯỚNG DẪN HỌC & THỰC HÀNH'}</div><h1>${esc(p.title.replace(/[*`]/g,''))}</h1><div class="page-subtitle">${isSource?'Một phần được tách để dễ đọc; toàn bộ nội dung nguồn vẫn được giữ trong project.':'Đọc ví dụ → tự làm bài → mở lời giải → đối chiếu với tài liệu đầy đủ.'}</div><div class="page-actions">${!isSource&&(/^guide-[1-8]$/.test(p.id)||p.course)?`<button id="mark-done">${saved.done.includes(p.id)?'✓ Đã học xong':'Đánh dấu đã học'}</button>`:''}<button id="print-page">In bài đang mở</button><button id="download-page">Tải Markdown bài này ↓</button>${g?`<a class="button" href="#${g.guide}">Lộ trình chương ↗</a>`:''}</div></div>
- ${isSource?'<div class="source-note">Phần gốc có thể dùng thuật ngữ, dialect hoặc nhận định về kỳ thi cần đối chiếu. <a href="#editorial">Đọc chú giải quan trọng</a>. Hai PowerPoint 4A/4B được giải thích trong khóa SQL mới; các PDF/quiz khác được dẫn tên chưa được cung cấp.</div>':''}
+ const topic = studyTopics.get(p.studyTopic);
+ const revision = p.id === 'hk-revision';
+ const sourceNote = isSource && (p.group === 'final'
+   ? 'DB-Final lưu ghi chú HK252. Dùng <a href="#hk-revision">trang ôn HK261</a> để tra số câu và thể thức hiện hành.'
+   : 'Đây là bài đọc chuyên sâu CO2013. <a href="#editorial">Xem chú giải về nguồn và dialect</a>.');
+ const label = topic ? ('CHƯƠNG 0' + topic.chapter + ' · ' + topic.questions + ' CÂU TRONG MA TRẬN') :
+   revision ? 'ÔN TẬP THEO MA TRẬN HK261' : isSource ? 'TÀI LIỆU ĐẦY ĐỦ · ' + esc(g?.file || '') : 'HƯỚNG DẪN HỌC & THỰC HÀNH';
+ const subtitle = topic ? topic.objective : revision ? 'Nhận diện dạng câu, rà bẫy và gom nội dung cần tra nhanh.' :
+   isSource ? 'Một phần được tách để dễ đọc; toàn bộ nội dung nguồn vẫn được giữ trong project.' :
+   'Đọc ví dụ, tự làm bài, rồi đối chiếu với lời giải và tài liệu đầy đủ.';
+ $('#main').innerHTML=`<div class="page-header"><div class="eyebrow">${label}</div><h1>${esc(p.title.replace(/[*`]/g,''))}</h1><div class="page-subtitle">${esc(subtitle)}</div><div class="page-actions">${!isSource&&(topic||/^guide-[1-8]$/.test(p.id)||p.course)?`<button id="mark-done">${saved.done.includes(p.id)?'✓ Đã học xong':'Đánh dấu đã học'}</button>`:''}<button id="print-page">In bài đang mở</button><button id="download-page">Tải Markdown bài này ↓</button>${g?`<a class="button" href="#${g.guide}">Lộ trình chương ↗</a>`:''}</div></div>
+ ${topic ? '<div class="study-lesson-links"><a href="#chapter-' + topic.chapter + '">← Về chương ' + topic.chapter +
+   '</a><a href="#practice/checkpoint/' + topic.id + '">Kiểm tra cuối bài →</a></div>' : ''}
+ ${sourceNote ? '<div class="source-note">'+sourceNote+'</div>' : ''}
  <div class="reader-grid"><article class="article" id="article">${markdownHTML(p.markdown)}</article><nav class="toc" aria-label="Mục lục trong bài"><div class="toc-title">TRONG BÀI NÀY</div><div id="toc-links"></div></nav></div><div id="source-sections"></div><div id="pager" class="pager"></div>`;
  $('#print-page').onclick=()=>window.print();
  $('#download-page').onclick=()=>{const blob=new Blob([p.markdown],{type:'text/markdown;charset=utf-8'});const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=p.id+'.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
@@ -67,8 +99,10 @@ async function readPage(p,epoch){
  $$('#article a').forEach(a=>{
   const href=a.getAttribute('href')||'';
   if(/^https?:/i.test(href)){a.target='_blank';a.rel='noopener noreferrer';return;}
-  if(href.startsWith('#')){a.onclick=e=>{e.preventDefault();let target;try{target=decodeURIComponent(href.slice(1));}catch{return;}if(pageById.has(target)){location.hash=target;return;}if(document.getElementById(target)){document.getElementById(target).scrollIntoView();return;}const same=D.pages.filter(x=>x.group===p.group);const found=same.find(x=>norm(slug(x.title))===norm(target)||norm(x.markdown).includes(norm(target.replace(/-/g,' '))));if(found)location.hash=found.id;else toast('Mục này thuộc phần khác; dùng tìm kiếm để mở.');};return;}
+  if(href.startsWith('#')){a.onclick=e=>{e.preventDefault();let target;try{target=decodeURIComponent(href.slice(1));}catch{return;}if(pageById.has(target)||/^(?:workshop|practice|mock|review|map|home)(?:\/|$)/.test(target)){location.hash=target;return;}if(document.getElementById(target)){document.getElementById(target).scrollIntoView();return;}const same=D.pages.filter(x=>x.group===p.group);const found=same.find(x=>norm(slug(x.title))===norm(target)||norm(x.markdown).includes(norm(target.replace(/-/g,' '))));if(found)location.hash=found.id;else toast('Mục này thuộc phần khác; dùng tìm kiếm để mở.');};return;}
   let resolved;try{resolved=decodeURIComponent(new URL(href,'https://reader.local/'+p.file).pathname.slice(1));}catch{}
+  const localGroup=D.groups.find(x=>resolved==='materials/'+x.file);
+  if(localGroup){a.href='#'+localGroup.guide;return;}
   const localPage=D.pages.find(x=>x.file===resolved);if(localPage){a.href='#'+localPage.id;return;}
   if(D.downloads.includes(resolved)){a.href='../'+resolved;a.download=resolved.split('/').pop();return;}
   const file=href.split('/').pop()?.split('#')[0];
@@ -77,7 +111,13 @@ async function readPage(p,epoch){
   a.classList.add('unavailable');a.title='File được nhắc trong nguồn chưa nằm trong bộ upload';a.onclick=e=>{e.preventDefault();toast('File tham chiếu này chưa được cung cấp.');};
  });
  if(g&&!isSource&&!p.course&&p.id!=='sql-server-setup'){const sources=D.pages.filter(x=>x.group===g.id&&x.kind==='source');$('#source-sections').innerHTML=`<section class="source-list"><div class="section-head"><div><h2>Đọc sâu · ${esc(g.file)}</h2><p>${sources.length} phần đầy đủ từ file gốc; chọn phần muốn học.</p></div></div><div class="section-links">${sources.map(x=>`<a class="section-link" href="#${x.id}"><span>${esc(x.title.replace(/[*`]/g,''))}</span><span>↗</span></a>`).join('')}</div></section>`;}
- const sequence=p.course?D.sqlCourse.map(x=>pageById.get(x.id)):isSource?D.pages.filter(x=>x.group===p.group&&x.kind==='source'):D.groups.slice(0,8).map(x=>pageById.get(x.guide));const index=sequence.findIndex(x=>x.id===p.id);
+ const sequence=topic?study.lessons.map(lesson=>pageById.get(study.lessonRoute(lesson.id))):p.course?D.sqlCourse.map(x=>pageById.get(x.id)):isSource?D.pages.filter(x=>x.group===p.group&&x.kind==='source'):D.groups.slice(0,8).map(x=>pageById.get(x.guide));const index=sequence.findIndex(x=>x.id===p.id);
+ if (topic) {
+  const checkpoint = document.createElement('div');
+  checkpoint.className = 'lesson-checkpoint';
+  checkpoint.innerHTML = '<div><strong>Kiểm tra cuối bài</strong><p>Áp dụng ý chính vừa học vào một câu mới.</p></div><a class="button primary" href="#practice/checkpoint/' + topic.id + '">Làm câu kiểm tra →</a>';
+  $('#source-sections').append(checkpoint);
+ }
  $('#pager').innerHTML=(index>0?`<a href="#${sequence[index-1].id}">← ${esc(sequence[index-1].title.replace(/[*`]/g,''))}</a>`:'<span></span>')+(index>=0&&index<sequence.length-1?`<a href="#${sequence[index+1].id}">${esc(sequence[index+1].title.replace(/[*`]/g,''))} →</a>`:'');
  const diagrams=$$('#article code.language-mermaid');
  for(let i=0;i<diagrams.length;i++){
@@ -97,11 +137,11 @@ let tool='sql', sqlEnginePromise,sqlDB,sqlFixture='company';
 function workshop(){
  $('#main').dataset.ready='true';
  $('#main').innerHTML=`<div class="page-header"><div class="eyebrow">HIỂU BẰNG CÁCH THAY ĐỔI DỮ LIỆU</div><h1>Xưởng tương tác</h1><p class="page-subtitle">Đổi một điều kiện. Quan sát kết quả. Giải thích vì sao.</p></div><div class="tabs" role="group" aria-label="Chọn công cụ">${[['sql','SQL chạy thật'],['fd','Bao đóng & khóa'],['storage','Storage & Index'],['join','LEFT JOIN trực quan']].map(([id,title])=>`<button data-tool="${id}" class="${tool===id?'selected':''}">${title}</button>`).join('')}</div><div id="tool-body"></div>`;
- $$('[data-tool]').forEach(b=>b.onclick=()=>{tool=b.dataset.tool;workshop();});
+ $$('[data-tool]').forEach(b=>b.onclick=()=>{location.hash='workshop/'+b.dataset.tool;});
  ({sql:sqlWorkshop,fd:fdWorkshop,storage:storageWorkshop,join:joinWorkshop}[tool])();
 }
 function fdWorkshop(){
- $('#tool-body').innerHTML=`<div class="tool-grid"><form id="fd-form" class="panel"><h2>Bao đóng thuộc tính</h2><p>Tên thuộc tính phân cách bằng dấu phẩy. Tối đa 12 thuộc tính để tìm đủ candidate keys.</p><label class="field"><span>Relation R</span><input id="fd-attrs" value="A,B,C,D,E" required></label><label class="field"><span>Tập phụ thuộc hàm F</span><textarea id="fd-rules" required>A->B,C; B->D; C,D->E</textarea></label><label class="field"><span>Tập bắt đầu X</span><input id="fd-start" value="A" required></label><button class="primary" type="submit">Tính từng bước →</button><a class="link-box" href="#guide-7">Đọc lý thuyết & ví dụ chuẩn hóa ↗</a></form><div id="fd-result" class="panel tool-output" aria-live="polite"></div></div>`;
+ $('#tool-body').innerHTML=`<div class="tool-grid"><form id="fd-form" class="panel"><h2>Bao đóng thuộc tính</h2><p>Tên thuộc tính phân cách bằng dấu phẩy. Tối đa 12 thuộc tính để tìm đủ candidate keys.</p><label class="field"><span>Relation R</span><input id="fd-attrs" value="A,B,C,D,E" required></label><label class="field"><span>Tập phụ thuộc hàm F</span><textarea id="fd-rules" required>A->B,C; B->D; C,D->E</textarea></label><label class="field"><span>Tập bắt đầu X</span><input id="fd-start" value="A" required></label><button class="primary" type="submit">Tính từng bước →</button><a class="link-box" href="#hk-keys">Đọc lý thuyết & ví dụ chuẩn hóa ↗</a></form><div id="fd-result" class="panel tool-output" aria-live="polite"></div></div>`;
  const run=e=>{e?.preventDefault();try{const attrs=parseAttrs($('#fd-attrs').value),fds=parseFDs($('#fd-rules').value,attrs),start=parseAttrs($('#fd-start').value);if(start.some(a=>!attrs.includes(a)))throw Error('X chứa thuộc tính ngoài R.');const c=closure(start,fds),keys=candidateKeys(attrs,fds);$('#fd-result').innerHTML=`<h2>Theo dõi suy diễn</h2>${c.trace.map((s,i)=>`<div class="trace-step"><span>${i}</span><div><b>${esc(s.rule)}</b><small>X⁺ = {${esc(s.known.join(', '))}}</small></div></div>`).join('')}<div class="answer-box"><b>X⁺ = {${esc([...c.known].sort().join(', '))}}</b><br>${c.known.size===attrs.length?'X là superkey. Cần kiểm tối thiểu trước khi gọi candidate key.':'X chưa phải superkey.'}<p>Candidate keys của R: <b>${keys.map(k=>'{'+esc(k.join(', '))+'}').join(' ; ')}</b></p></div><p class="tool-help">Mỗi dòng áp dụng một FD làm tăng tập. Lặp đến điểm bất động. Key được duyệt theo bao hàm; có thể có key khác số thuộc tính.</p>`;}catch(e){$('#fd-result').innerHTML=`<div class="error-box" role="alert">${esc(e.message)}</div>`;}};
  $('#fd-form').onsubmit=run;run();
 }
@@ -158,18 +198,42 @@ function quiz(){
  $('#quiz-filter').onchange=()=>{quizFilter=$('#quiz-filter').value;quizIndex=0;quiz();};
  $('#quiz-reset').onclick=()=>{saved.quiz={};persist();quizIndex=0;quiz();toast('Đã bắt đầu lại bộ câu hỏi');};
 }
-function route(){
- const id=decodeURIComponent(location.hash.slice(1)||'home');
- // Hashes for article headings are handled locally, never overwrite current route.
- routeEpoch++;$('#main').dataset.ready='false';$('#main').dataset.page=id;navigation(id);$('#sidebar').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');window.scrollTo({top:0,behavior:'instant'});
- if(id==='home')home();else if(id==='workshop')workshop();else if(id==='quiz')quiz();else if(pageById.has(id)){saved.last=id;persist();readPage(pageById.get(id),routeEpoch);}else{$('#main').innerHTML='<div class="panel"><h1>Không tìm thấy phần này</h1><p>Dùng tìm kiếm hoặc quay về lộ trình.</p><a class="button" href="#home">Về tổng quan</a></div>';}
+function route() {
+ let id = location.hash.slice(1) || 'home';
+ try { id = decodeURIComponent(id); } catch { id = 'home'; }
+ if (id === 'main') { $('#main').focus(); return; }
+ routeEpoch++;
+ const main = $('#main');
+ main.dataset.ready = 'false';
+ main.dataset.page = id;
+ navigation(id);
+ $('#sidebar').classList.remove('open');
+ $('#menu').setAttribute('aria-expanded', 'false');
+ window.scrollTo({ top: 0, behavior: 'instant' });
+ if (study.handle(id === 'quiz' ? 'practice' : id)) return;
+ if (/^workshop(?:\/(?:sql|fd|storage|join))?$/.test(id)) {
+  tool = id.split('/')[1] || 'sql';
+  workshop();
+ } else if (id === 'quiz-archive') {
+  quiz();
+ } else if (pageById.has(id)) {
+  saved.last = id;
+  if (pageById.get(id).studyTopic) saved.hkLast = id;
+  persist();
+  readPage(pageById.get(id), routeEpoch);
+ } else {
+  main.innerHTML = '<div class="panel"><h1>Không tìm thấy phần này</h1><p>Dùng tìm kiếm hoặc quay về lộ trình.</p><a class="button" href="#map">Về bản đồ kiến thức</a></div>';
+  main.dataset.ready = 'true';
+ }
 }
+
 const index=D.pages.map(p=>({...p,search:norm(p.title+' '+p.markdown),plain:p.markdown.replace(/[#*`>|]/g,'')}));
-function search(){const term=norm($('#search-input').value.trim());if(term.length<2){$('#search-results').innerHTML='<p class="search-hint">Gõ ít nhất 2 ký tự. Tìm được cả tiếng Việt không dấu và thuật ngữ tiếng Anh.</p>';return;}const words=term.split(/\s+/);const hits=index.filter(p=>words.every(w=>p.search.includes(w))).sort((a,b)=>Number(norm(b.title).includes(term))-Number(norm(a.title).includes(term)));$('#search-results').innerHTML=`<p class="search-hint">${hits.length} phần phù hợp${hits.length>40?' · hiển thị 40 kết quả đầu':''}</p>`+hits.slice(0,40).map(p=>{const plain=norm(p.plain),pos=Math.max(0,plain.indexOf(words[0])-60),snippet=p.plain.slice(pos,pos+210);return `<a class="search-result" href="#${p.id}"><small>${esc(groups.get(p.group)?.title||p.group)} · ${p.kind==='source'?'TÀI LIỆU GỐC':'HƯỚNG DẪN'}</small><b>${esc(p.title.replace(/[*`]/g,''))}</b><p>…${esc(snippet)}…</p></a>`;}).join('');$$('.search-result').forEach(a=>a.onclick=()=>$('#search-dialog').close());}
+function search(){const term=norm($('#search-input').value.trim());if(term.length<2){$('#search-results').innerHTML='<p class="search-hint">Gõ ít nhất 2 ký tự. Tìm được cả tiếng Việt không dấu và thuật ngữ tiếng Anh.</p>';return;}const words=term.split(/\s+/);const hits=index.filter(p=>words.every(w=>p.search.includes(w))).sort((a,b)=>Number(norm(b.title).includes(term))-Number(norm(a.title).includes(term)) || Number(b.group==='hk261')-Number(a.group==='hk261'));$('#search-results').innerHTML=`<p class="search-hint">${hits.length} phần phù hợp${hits.length>40?' · hiển thị 40 kết quả đầu':''}</p>`+hits.slice(0,40).map(p=>{const plain=norm(p.plain),pos=Math.max(0,plain.indexOf(words[0])-60),snippet=p.plain.slice(pos,pos+210);return `<a class="search-result" href="#${p.id}"><small>${esc(groups.get(p.group)?.title||(p.group==='hk261'?'HK261':p.group))} · ${p.kind==='source'?'TÀI LIỆU GỐC':'HƯỚNG DẪN'}</small><b>${esc(p.title.replace(/[*`]/g,''))}</b><p>…${esc(snippet)}…</p></a>`;}).join('');$$('.search-result').forEach(a=>a.onclick=()=>$('#search-dialog').close());}
 $('#search-open').onclick=()=>{$('#search-dialog').showModal();$('#search-input').focus();search();};$('#search-close').onclick=()=>$('#search-dialog').close();
 $('#search-input').oninput=()=>{clearTimeout(search.timer);search.timer=setTimeout(search,120);};
 $('#search-dialog').onclick=e=>{if(e.target===$('#search-dialog'))$('#search-dialog').close();};
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#search-open').click();}});
+$('.skip').onclick=e=>{e.preventDefault();$('#main').focus();};
 $('#menu').onclick=()=>{const open=$('#sidebar').classList.toggle('open');$('#menu').setAttribute('aria-expanded',String(open));};
 mermaid.initialize({startOnLoad:false,securityLevel:'strict',theme:'neutral',suppressErrorRendering:true,flowchart:{htmlLabels:true},maxTextSize:150000});
 window.addEventListener('hashchange',route);route();

@@ -1,6 +1,8 @@
-# Ôn cuối kỳ: học chủ động, có sản phẩm sau mỗi buổi
+# Thư viện CO2013 và lộ trình tự học
 
-> Trọng số 50 câu và hình thức open-book xuất hiện trong DB-Final.md do người dùng cung cấp. Project không có thông báo gốc của học kỳ hiện tại để kiểm chứng chúng. Lịch dưới là đề xuất học, không dự đoán chắc đề thi.
+> Xem [Ôn thi HK261 & chuẩn bị 2 tờ A4](hk261/revision.md) để tra thể thức và trọng số hiện hành. Mục dưới đây giữ lịch học và bài tự luận của thư viện CO2013 để luyện thêm.
+
+[Mở bản đồ HK261](#map) · [Xem bộ 50 câu của thư viện](../labs/07-mock-exam.md)
 
 ## Chọn một trong ba nhịp học
 

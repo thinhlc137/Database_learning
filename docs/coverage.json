@@ -3,7 +3,7 @@
   "source_lines": 18148,
   "source_characters": 833811,
   "source_sections": 164,
-  "learning_pages": 37,
+  "learning_pages": 52,
   "quiz_questions": 50,
   "sql_exercises": 40,
   "sql_course_lessons": 18,
@@ -874,7 +874,7 @@
     {
       "id": "guide-final",
       "file": "lessons/10-exam-roadmap.md",
-      "title": "Ôn cuối kỳ: học chủ động, có sản phẩm sau mỗi buổi"
+      "title": "Thư viện CO2013 và lộ trình tự học"
     },
     {
       "id": "guide-advanced",
@@ -1015,6 +1015,81 @@
       "id": "sql-server-setup",
       "file": "sql/sqlserver/README.md",
       "title": "Thực hành SQL Server trên máy của bạn"
+    },
+    {
+      "id": "hk-concepts",
+      "file": "lessons/hk261/concepts.md",
+      "title": "Khái niệm hệ CSDL"
+    },
+    {
+      "id": "hk-architecture",
+      "file": "lessons/hk261/architecture.md",
+      "title": "Kiến trúc và cách tiếp cận"
+    },
+    {
+      "id": "hk-er-concepts",
+      "file": "lessons/hk261/er-concepts.md",
+      "title": "Khái niệm ER"
+    },
+    {
+      "id": "hk-erd",
+      "file": "lessons/hk261/erd.md",
+      "title": "Đọc và thiết kế ERD"
+    },
+    {
+      "id": "hk-eerd",
+      "file": "lessons/hk261/eerd.md",
+      "title": "Đọc và thiết kế EERD"
+    },
+    {
+      "id": "hk-relational",
+      "file": "lessons/hk261/relational.md",
+      "title": "Mô hình dữ liệu quan hệ"
+    },
+    {
+      "id": "hk-mapping",
+      "file": "lessons/hk261/mapping.md",
+      "title": "Ánh xạ ER/EER sang bảng"
+    },
+    {
+      "id": "hk-algebra",
+      "file": "lessons/hk261/algebra.md",
+      "title": "Đại số quan hệ"
+    },
+    {
+      "id": "hk-sql",
+      "file": "lessons/hk261/sql.md",
+      "title": "SQL cơ bản và truy vấn"
+    },
+    {
+      "id": "hk-advanced-sql",
+      "file": "lessons/hk261/advanced-sql.md",
+      "title": "SQL nâng cao"
+    },
+    {
+      "id": "hk-keys",
+      "file": "lessons/hk261/keys.md",
+      "title": "Phụ thuộc hàm và khóa"
+    },
+    {
+      "id": "hk-normalization",
+      "file": "lessons/hk261/normalization.md",
+      "title": "Chuẩn hóa và phân rã"
+    },
+    {
+      "id": "hk-storage",
+      "file": "lessons/hk261/storage.md",
+      "title": "Lưu trữ và cấu trúc chỉ mục"
+    },
+    {
+      "id": "hk-security",
+      "file": "lessons/hk261/security.md",
+      "title": "Bảo mật CSDL"
+    },
+    {
+      "id": "hk-revision",
+      "file": "lessons/hk261/revision.md",
+      "title": "Ôn thi HK261 & chuẩn bị 2 tờ A4"
     }
   ]
 }

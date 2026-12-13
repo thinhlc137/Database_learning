@@ -1,0 +1,170 @@
+{
+  "semester": "HK261",
+  "durationMinutes": 90,
+  "allowedSheets": 2,
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Nền tảng & kiến trúc",
+      "description": "Từ yêu cầu nghiệp vụ đến cách một DBMS tổ chức, truy cập và bảo vệ dữ liệu.",
+      "tags": [
+        "Kiến thức nhập môn",
+        "Dữ liệu độc lập"
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Mô hình ER & EER",
+      "description": "Biến mô tả nghiệp vụ thành sơ đồ và đọc đúng mọi ràng buộc trên hình.",
+      "tags": [
+        "Đọc sơ đồ",
+        "Chọn mô hình"
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Mô hình quan hệ & ánh xạ",
+      "description": "Chọn khóa, ánh xạ ER/EER thành bảng và suy ra kết quả đại số quan hệ.",
+      "tags": [
+        "PK/FK",
+        "Tập hợp"
+      ]
+    },
+    {
+      "number": 4,
+      "title": "SQL từ cơ bản đến nâng cao",
+      "description": "Đọc kết quả, chọn câu truy vấn và xử lý NULL, bội số, tập rỗng.",
+      "tags": [
+        "Đọc kết quả",
+        "Viết truy vấn"
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Phụ thuộc hàm & chuẩn hóa",
+      "description": "Tính bao đóng, tìm toàn bộ khóa và kiểm chứng phân rã.",
+      "tags": [
+        "Tính tay",
+        "Phản ví dụ"
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Lưu trữ & chỉ mục",
+      "description": "Tính số block, nhận dạng chỉ mục và đếm I/O theo giả thiết.",
+      "tags": [
+        "Tính I/O",
+        "Đọc cấu trúc"
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Bảo mật CSDL",
+      "description": "Phân biệt các mô hình bảo mật và lần theo đường cấp quyền.",
+      "tags": [
+        "CIA",
+        "Cấp và thu hồi quyền"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "concepts",
+      "chapter": 1,
+      "title": "Khái niệm hệ CSDL",
+      "questions": 3,
+      "objective": "Phân biệt DB, DBMS, hệ CSDL, schema và state trong tình huống cụ thể."
+    },
+    {
+      "id": "architecture",
+      "chapter": 1,
+      "title": "Kiến trúc và cách tiếp cận",
+      "questions": 2,
+      "objective": "Xác định tầng thay đổi, loại độc lập dữ liệu và giai đoạn thiết kế."
+    },
+    {
+      "id": "er-concepts",
+      "chapter": 2,
+      "title": "Khái niệm ER",
+      "questions": 1,
+      "objective": "Nhận diện entity, relationship, thuộc tính, khóa và thực thể yếu."
+    },
+    {
+      "id": "erd",
+      "chapter": 2,
+      "title": "Đọc và thiết kế ERD",
+      "questions": 6,
+      "objective": "Đọc min–max hai phía, quan hệ đệ quy, quan hệ ba ngôi và ràng buộc từ đặc tả."
+    },
+    {
+      "id": "eerd",
+      "chapter": 2,
+      "title": "Đọc và thiết kế EERD",
+      "questions": 3,
+      "objective": "Tách hai trục disjoint/overlap và total/partial, đọc kế thừa và category."
+    },
+    {
+      "id": "relational",
+      "chapter": 3,
+      "title": "Mô hình dữ liệu quan hệ",
+      "questions": 1,
+      "objective": "Phân biệt domain, khóa và ràng buộc toàn vẹn; đọc trạng thái sau DML."
+    },
+    {
+      "id": "mapping",
+      "chapter": 3,
+      "title": "Ánh xạ ER/EER sang bảng",
+      "questions": 5,
+      "objective": "Quyết định bảng, PK/FK, UNIQUE và NOT NULL dựa trên bội số và định danh."
+    },
+    {
+      "id": "algebra",
+      "chapter": 3,
+      "title": "Đại số quan hệ",
+      "questions": 2,
+      "objective": "Tính các bảng trung gian, phát hiện sai bội số và dịch lượng từ mọi."
+    },
+    {
+      "id": "sql",
+      "chapter": 4,
+      "title": "SQL cơ bản và truy vấn",
+      "questions": 14,
+      "objective": "Đọc SQL theo thứ tự logic và giải câu hỏi về NULL, JOIN, nhóm, tập và truy vấn con."
+    },
+    {
+      "id": "advanced-sql",
+      "chapter": 4,
+      "title": "SQL nâng cao",
+      "questions": 1,
+      "objective": "So sánh view, procedure, function, trigger, cursor và đọc luồng xử lý T-SQL."
+    },
+    {
+      "id": "keys",
+      "chapter": 5,
+      "title": "Phụ thuộc hàm và khóa",
+      "questions": 3,
+      "objective": "Tính bao đóng, kiểm suy diễn, tương đương, phủ tối thiểu và toàn bộ khóa."
+    },
+    {
+      "id": "normalization",
+      "chapter": 5,
+      "title": "Chuẩn hóa và phân rã",
+      "questions": 3,
+      "objective": "Xác định dạng chuẩn cao nhất, kiểm lossless và bảo toàn FD."
+    },
+    {
+      "id": "storage",
+      "chapter": 6,
+      "title": "Lưu trữ và cấu trúc chỉ mục",
+      "questions": 2,
+      "objective": "Nhận dạng primary, clustering, secondary và tính chi phí đọc block."
+    },
+    {
+      "id": "security",
+      "chapter": 7,
+      "title": "Bảo mật CSDL",
+      "questions": 4,
+      "objective": "Áp dụng CIA, DAC/MAC/RBAC, GRANT/REVOKE và nguyên tắc phòng vệ."
+    }
+  ]
+}

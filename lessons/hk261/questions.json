@@ -1,0 +1,661 @@
+[
+  {
+    "id": "HK01",
+    "topic": "concepts",
+    "prompt": "Cổng đăng ký phải phục vụ nhiều sinh viên tranh ghế cuối. Khả năng DBMS nào giải quyết trực tiếp rủi ro cấp một ghế cho hai giao dịch?",
+    "choices": [
+      "Chỉ tạo hai external view",
+      "Kiểm soát đồng thời kết hợp giao dịch",
+      "Tăng số bản sao ghi độc lập",
+      "Đổi bậc của bảng sinh viên"
+    ],
+    "answer": 1,
+    "explanation": "Hai yêu cầu đụng cùng tài nguyên. Giao dịch và cơ chế đồng thời cho phép phối hợp cập nhật. View, số cột và số bản sao không tự xử lý tranh chấp."
+  },
+  {
+    "id": "HK02",
+    "topic": "concepts",
+    "prompt": "Lệnh ALTER TABLE thêm cột NgayTao. Lệnh kế tiếp INSERT một hàng. Hai thay đổi trực tiếp lần lượt là gì?",
+    "choices": [
+      "Schema rồi state",
+      "Hai lần đều là state",
+      "State rồi schema",
+      "Hai lần đều là data model"
+    ],
+    "answer": 0,
+    "explanation": "ALTER đổi cấu trúc thiết kế, INSERT đổi nội dung bảng. Data model là hệ khái niệm mô tả, ví dụ mô hình quan hệ."
+  },
+  {
+    "id": "HK03",
+    "topic": "concepts",
+    "prompt": "DBMS tra thông tin kiểu dữ liệu, khóa và quyền của cột trước khi thực hiện truy vấn. Nơi lưu mô tả này gọi là gì?",
+    "choices": [
+      "Database instance của người dùng",
+      "Result set",
+      "External cache",
+      "System catalog"
+    ],
+    "answer": 3,
+    "explanation": "Catalog giữ metadata. Tập kết quả là đầu ra truy vấn, còn dữ liệu người dùng là đối tượng mà metadata mô tả."
+  },
+  {
+    "id": "HK04",
+    "topic": "architecture",
+    "prompt": "I. Thêm index mà giữ nguyên các bảng. II. Tách bảng thành hai bảng rồi dùng view giữ giao diện cũ. Hai loại độc lập dữ liệu lần lượt là gì?",
+    "choices": [
+      "Logic, vật lý",
+      "Đều logic",
+      "Đều vật lý",
+      "Vật lý, logic"
+    ],
+    "answer": 3,
+    "explanation": "I đổi internal; II đổi conceptual nhưng giữ external. Việc ứng dụng tiếp tục chạy xảy ra ở cả hai nên cần xét tầng thay đổi."
+  },
+  {
+    "id": "HK05",
+    "topic": "architecture",
+    "prompt": "Nhóm đã có ERD. Họ chuyển quan hệ đăng ký M:N thành bảng có hai FK. Đây là giai đoạn nào?",
+    "choices": [
+      "Thu thập yêu cầu",
+      "Thiết kế vật lý",
+      "Thiết kế luận lý",
+      "Triển khai giao diện"
+    ],
+    "answer": 2,
+    "explanation": "Chuyển cấu trúc ý niệm thành schema quan hệ là thiết kế luận lý. Thiết kế vật lý mới chọn file, block, index."
+  },
+  {
+    "id": "HK06",
+    "topic": "er-concepts",
+    "prompt": "Tủ có nhiều ngăn. Số ngăn chỉ duy nhất trong từng tủ. Tủ có MãTủ duy nhất. Cách mô hình hóa nào biểu diễn đúng định danh?",
+    "choices": [
+      "NGĂN là thực thể yếu, SốNgăn là khóa bộ phận",
+      "NGĂN mạnh với khóa SốNgăn",
+      "SốNgăn là thuộc tính dẫn xuất của TỦ",
+      "SốNgăn luôn là khóa của TỦ"
+    ],
+    "answer": 0,
+    "explanation": "Hai tủ có thể cùng ngăn số 1. Cần MãTủ kết hợp SốNgăn; sự phụ thuộc định danh là dấu hiệu thực thể yếu."
+  },
+  {
+    "id": "HK07",
+    "topic": "erd",
+    "prompt": "Đọc hình dưới theo ký pháp min–max. Phát biểu nào khớp hoàn toàn với sơ đồ?",
+    "choices": [
+      "Mỗi album thuộc đúng một ảnh; một ảnh có thể nằm ở nhiều album.",
+      "Mỗi ảnh thuộc đúng một album; một album có thể chưa có ảnh.",
+      "Mỗi album phải có ít nhất một ảnh.",
+      "Mỗi ảnh có thể chưa thuộc album nào."
+    ],
+    "answer": 1,
+    "explanation": "Cố định một album rồi đếm ảnh, sau đó cố định một ảnh rồi đếm album. Album rỗng là hợp lệ.",
+    "context": "[ALBUM]──(0,N)──◇ CHỨA ◇──(1,1)──[ẢNH]"
+  },
+  {
+    "id": "HK08",
+    "topic": "erd",
+    "prompt": "Một tuyến giao hàng, một ngày và một tài xế tạo thành quan hệ ba ngôi LÁI. Mỗi cặp (Tuyến, Ngày) có tối đa một tài xế. Điều nào được suy ra?",
+    "choices": [
+      "(Tuyến, TàiXế) → Ngày",
+      "(Ngày, TàiXế) → Tuyến",
+      "(Tuyến, Ngày) → TàiXế",
+      "Tuyến → TàiXế"
+    ],
+    "answer": 2,
+    "explanation": "Khóa hai thành phần được nói rõ trong đặc tả. Tài xế có thể chạy lại cùng tuyến ngày khác hoặc chạy nhiều tuyến một ngày nếu đề cho phép."
+  },
+  {
+    "id": "HK09",
+    "topic": "erd",
+    "prompt": "Ta chỉ lưu nhân viên thuộc phòng nào và dự án do phòng nào phụ trách. Có thể biết nhân viên thực sự tham gia dự án nào không?",
+    "choices": [
+      "Có, chỉ cần nối qua phòng",
+      "Có, nếu nhân viên thuộc đúng một phòng",
+      "Có, nếu mọi dự án đều có phòng phụ trách",
+      "Cần thêm quan hệ tham gia giữa nhân viên và dự án"
+    ],
+    "answer": 3,
+    "explanation": "Hai quan hệ với phòng chỉ cho biết cùng đơn vị. Một cặp nhân viên–dự án cùng phòng vẫn có thể không có lượt tham gia."
+  },
+  {
+    "id": "HK10",
+    "topic": "erd",
+    "prompt": "CSDL có NHÂN_VIÊN, DỰ_ÁN và số giờ của từng nhân viên làm từng dự án. Số giờ đặt ở đâu?",
+    "choices": [
+      "Trên NHÂN_VIÊN",
+      "Trên DỰ_ÁN",
+      "Trong khóa của DỰ_ÁN",
+      "Trên quan hệ LÀM_VIỆC"
+    ],
+    "answer": 3,
+    "explanation": "Giữ nguyên nhân viên rồi thay dự án có thể đổi số giờ, và ngược lại. Giờ mô tả liên kết cụ thể."
+  },
+  {
+    "id": "HK11",
+    "topic": "erd",
+    "prompt": "Mỗi nhân viên có tối đa một người giám sát. Người giám sát có thể phụ trách nhiều người và vẫn là nhân viên. Mô hình phù hợp là gì?",
+    "choices": [
+      "Hai kiểu thực thể rời bắt buộc",
+      "Quan hệ tự nối M:N bắt buộc hai phía",
+      "Quan hệ đệ quy 1:N, phân biệt hai vai trò",
+      "Thuộc tính đa trị NgườiGiámSát của người được giám sát"
+    ],
+    "answer": 2,
+    "explanation": "Giám sát và được giám sát là hai vai trò của cùng entity type. Một người được giám sát có nhiều nhất một cấp trên."
+  },
+  {
+    "id": "HK12",
+    "topic": "erd",
+    "prompt": "Lịch hẹn có nhiều lượt giữa cùng bác sĩ và bệnh nhân; mỗi lượt có một mã duy nhất và một thời điểm. Thiết kế nào giữ được từng lượt?",
+    "choices": [
+      "Chỉ lưu từng cặp bác sĩ–bệnh nhân đúng một lần",
+      "Tạo thực thể LƯỢT_HẸN với mã lượt, nối tới bác sĩ và bệnh nhân",
+      "Lưu thời điểm như thuộc tính duy nhất của bác sĩ",
+      "Gộp tất cả thời điểm vào khóa bệnh nhân"
+    ],
+    "answer": 1,
+    "explanation": "Có nhiều sự kiện cho cùng cặp. Mã lượt tạo định danh riêng, hai liên kết ghi đúng người tham gia."
+  },
+  {
+    "id": "HK13",
+    "topic": "eerd",
+    "prompt": "Đọc EERD dưới đây. Ký hiệu đường đôi từ superclass đến nút chuyên biệt hóa và chữ o cho biết gì?",
+    "choices": [
+      "Partial và overlapping",
+      "Total và overlapping",
+      "Total và disjoint",
+      "Partial và disjoint"
+    ],
+    "answer": 1,
+    "explanation": "Ít nhất một là total. Có thể nhiều là overlapping. Hai điều kiện nói về hai trục khác nhau.",
+    "context": "          [HỒ_SƠ]\n             ║\n            (o)\n          ╱  │  ╲\n    [NGƯỜI] [XE] [TÀI_SẢN]"
+  },
+  {
+    "id": "HK14",
+    "topic": "eerd",
+    "prompt": "Mỗi TRỢ_GIẢNG vừa là SINH_VIÊN vừa là NHÂN_VIÊN. Đây là cấu trúc nào?",
+    "choices": [
+      "Shared subclass",
+      "Category với hợp hai lớp",
+      "Disjoint specialization bắt buộc",
+      "Thực thể yếu có khóa bộ phận"
+    ],
+    "answer": 0,
+    "explanation": "Một trợ giảng phải nằm trong giao của hai superclass. Category dựa vào hợp, tức đến từ một trong các lớp nguồn theo định nghĩa."
+  },
+  {
+    "id": "HK15",
+    "topic": "eerd",
+    "prompt": "Một ChủSởHữu có thể là cá nhân hoặc tổ chức. Hai lớp có hệ định danh khác nhau. Cách mô hình hóa khái niệm thích hợp?",
+    "choices": [
+      "Shared subclass của cả CÁ_NHÂN và TỔ_CHỨC",
+      "Tách ChủSởHữu thành hai thuộc tính đa trị",
+      "Định nghĩa CÁ_NHÂN là lớp con của TỔ_CHỨC",
+      "Category / union type"
+    ],
+    "answer": 3,
+    "explanation": "Category cho phép thành viên từ hợp các kiểu khác nhau. Shared subclass đòi một thể hiện đồng thời thuộc cả hai."
+  },
+  {
+    "id": "HK16",
+    "topic": "relational",
+    "prompt": "Bảng GHÉP có PK (A,B); B là FK đến BẢNG_B. Hàng (1,99) chưa trùng PK, BẢNG_B không có khóa 99. Vi phạm trực tiếp điều gì?",
+    "choices": [
+      "Toàn vẹn thực thể vì PK NULL",
+      "Khóa do trùng PK",
+      "Tính duy nhất của tên quan hệ",
+      "Toàn vẹn tham chiếu"
+    ],
+    "answer": 3,
+    "explanation": "Hai cột PK đều khác NULL và cặp chưa trùng. FK có giá trị không tồn tại ở bảng đích."
+  },
+  {
+    "id": "HK17",
+    "topic": "mapping",
+    "prompt": "Trong sơ đồ dưới, SốDòng là khóa bộ phận của thực thể yếu DÒNG_ĐẶT. Khóa chính của bảng DÒNG_ĐẶT nên là gì?",
+    "choices": [
+      "SoDong",
+      "MaDon",
+      "(MaDon, SoDong), MaDon đồng thời là FK",
+      "(SoDong, SoLuong)"
+    ],
+    "answer": 2,
+    "explanation": "Chủ định danh và khóa bộ phận tạo khóa đầy đủ. Số lượng có thể thay đổi và không liên quan định danh.",
+    "context": "[ĐƠN_HÀNG] ──◇ CÓ ◇══ [[DÒNG_ĐẶT]]\n    MãĐơn                  SốDòng"
+  },
+  {
+    "id": "HK18",
+    "topic": "mapping",
+    "prompt": "Mỗi hộ chiếu tham chiếu đúng một người, mỗi người tối đa một hộ chiếu. Đặt FK vào HỘ_CHIẾU cần thêm gì trên cột PersonID?",
+    "choices": [
+      "NOT NULL và UNIQUE",
+      "Chỉ NOT NULL",
+      "Chỉ INDEX không duy nhất",
+      "DEFAULT 0"
+    ],
+    "answer": 0,
+    "explanation": "NOT NULL đảm bảo có người. UNIQUE ngăn hai hộ chiếu cùng người. FK kiểm người tồn tại."
+  },
+  {
+    "id": "HK19",
+    "topic": "mapping",
+    "prompt": "Một khu vực có nhiều cửa hàng; mỗi cửa hàng bắt buộc có một khu vực. Quan hệ GÁN còn lưu ngày gán hiện tại. Chọn mapping gọn và đúng.",
+    "choices": [
+      "KHU_VỰC chứa StoreId FK duy nhất",
+      "CỬA_HÀNG chứa AreaId nullable nhưng không dùng FK",
+      "CỬA_HÀNG chứa AreaId FK NOT NULL và NgayGan",
+      "KHU_VỰC chỉ chứa NgayGan, bỏ liên kết"
+    ],
+    "answer": 2,
+    "explanation": "Phía N mang FK và thuộc tính của liên kết 1:N. NOT NULL phản ánh phía cửa hàng tham gia toàn phần."
+  },
+  {
+    "id": "HK20",
+    "topic": "mapping",
+    "prompt": "Quan hệ CẤP(Supplier, Item, Site). Mỗi (Item, Site) có tối đa một nhà cung cấp. Khóa phù hợp nhất nếu đề không có FD khác?",
+    "choices": [
+      "(Item, Site)",
+      "(Supplier, Item, Site)",
+      "Supplier",
+      "(Supplier, Site)"
+    ],
+    "answer": 0,
+    "explanation": "Cặp Item,Site quyết định Supplier. Khóa ba cột sẽ cho phép cùng một cặp Item,Site gắn hai Supplier, làm yếu ràng buộc."
+  },
+  {
+    "id": "HK21",
+    "topic": "mapping",
+    "prompt": "Chuyên biệt hóa NGƯỜI_DÙNG thành BUYER và SELLER là partial + overlapping. Mapping nào giữ được người chưa có vai trò và người có cả hai?",
+    "choices": [
+      "Chỉ hai bảng con và chỉ giữ người trong đúng một bảng",
+      "Một cột Type bắt buộc chỉ nhận Buyer hoặc Seller",
+      "Dùng PK mới độc lập cho hai con, bỏ liên kết về cha",
+      "Có bảng cha và hai bảng con, khóa mỗi con là FK về cha"
+    ],
+    "answer": 3,
+    "explanation": "Bảng cha lưu người chưa có vai trò, cùng ID có thể xuất hiện ở hai bảng con. Một cột loại đơn bắt buộc không biểu đạt đủ các tổ hợp."
+  },
+  {
+    "id": "HK22",
+    "topic": "algebra",
+    "prompt": "R(A B) = {(1,x),(1,y),(2,x)}. Kết quả π_A(R) theo đại số quan hệ thuần có bao nhiêu bộ và SQL nào tương đương?",
+    "choices": [
+      "3 bộ; SELECT A FROM R",
+      "2 bộ; SELECT A FROM R",
+      "1 bộ; SELECT DISTINCT B FROM R",
+      "2 bộ; SELECT DISTINCT A FROM R"
+    ],
+    "answer": 3,
+    "explanation": "Phép chiếu lấy A rồi bỏ trùng. SQL mặc định giữ bội số nên cần DISTINCT để nhận hai giá trị."
+  },
+  {
+    "id": "HK23",
+    "topic": "algebra",
+    "prompt": "WORK(NV,DA) = {(A,P),(A,Q),(B,Q),(C,R)}. Tập yêu cầu là {P,Q}. Phép chia WORK cho tập yêu cầu trả ai?",
+    "choices": [
+      "A và B",
+      "A, B và C",
+      "Chỉ A",
+      "Chỉ B"
+    ],
+    "answer": 2,
+    "explanation": "A có đủ cả P và Q. B có Q nhưng thiếu P; C không có dự án yêu cầu."
+  },
+  {
+    "id": "HK24",
+    "topic": "sql",
+    "prompt": "Bảng T có A lần lượt 1, 2 và NULL. Truy vấn dưới giữ lại bao nhiêu hàng?",
+    "choices": [
+      "3",
+      "2",
+      "1",
+      "0"
+    ],
+    "answer": 1,
+    "explanation": "Giá trị 1 và 2 cho một nhánh TRUE. Với NULL, cả hai so sánh UNKNOWN, OR vẫn UNKNOWN nên WHERE loại.",
+    "context": "SELECT A FROM T WHERE A <> 2 OR A = 2;"
+  },
+  {
+    "id": "HK25",
+    "topic": "sql",
+    "prompt": "Bảng T(X,Y) có ba hàng dưới đây. Cặp (SUM(X+Y), SUM(X)+SUM(Y)) là gì?",
+    "context": "X   | Y\n4   | 5\n8   | NULL\nNULL| 14",
+    "choices": [
+      "(31, 31)",
+      "(9, 31)",
+      "(9, 9)",
+      "(NULL, 31)"
+    ],
+    "answer": 1,
+    "explanation": "Chỉ dòng đầu có X+Y khác NULL (4+5=9). Hai tổng riêng là 4+8=12 và 5+14=19."
+  },
+  {
+    "id": "HK26",
+    "topic": "sql",
+    "prompt": "D1 có hai dự án, D2 chưa có dự án. Truy vấn bên dưới trả cặp (n_rows, n_projects) nào cho D2?",
+    "choices": [
+      "(1, 0)",
+      "(0, 0)",
+      "(1, 1)",
+      "Không có nhóm D2"
+    ],
+    "answer": 0,
+    "explanation": "LEFT JOIN sinh một hàng có cột phải NULL cho D2. COUNT(*) đếm hàng; COUNT(P.Id) bỏ NULL.",
+    "context": "SELECT D.Id, COUNT(*) AS n_rows, COUNT(P.Id) AS n_projects\nFROM DEPT D LEFT JOIN PROJECT P ON D.Id = P.DeptId\nGROUP BY D.Id;"
+  },
+  {
+    "id": "HK27",
+    "topic": "sql",
+    "prompt": "Cần giữ tất cả phòng, kể cả phòng chưa có dự án ở Huế. Điều kiện P.City = 'Huế' đặt ở đâu để chỉ đếm dự án Huế?",
+    "choices": [
+      "Trong WHERE sau LEFT JOIN rồi COUNT(*)",
+      "Trong ON của INNER JOIN rồi COUNT(P.Id)",
+      "Trong WHERE với P.City = 'Huế' OR P.Id IS NULL để luôn giữ mọi phòng",
+      "Trong ON của LEFT JOIN, rồi COUNT(P.Id)"
+    ],
+    "answer": 3,
+    "explanation": "Nếu phòng chỉ có dự án ở Đà Nẵng, LEFT JOIN không tạo hàng NULL cho phòng đó trước khi WHERE. Đặt điều kiện ở ON mới giữ cả phòng ấy."
+  },
+  {
+    "id": "HK28",
+    "topic": "sql",
+    "prompt": "Chọn phòng có ít nhất 3 nhân viên lương trên 40. Thứ tự điều kiện nào cho kết quả đúng khi nhóm theo Dno?",
+    "choices": [
+      "HAVING Salary > 40, rồi WHERE COUNT(*) >= 3",
+      "WHERE COUNT(*) >= 3, rồi HAVING AVG(Salary) > 40",
+      "HAVING AVG(Salary) > 40 và COUNT(*) >= 3 trên mọi nhân viên",
+      "WHERE Salary > 40, rồi HAVING COUNT(*) >= 3"
+    ],
+    "answer": 3,
+    "explanation": "Lọc người trước GROUP BY; lọc số lượng của nhóm sau GROUP BY. Lương trung bình vượt 40 chưa đủ để có ba người vượt 40."
+  },
+  {
+    "id": "HK29",
+    "topic": "sql",
+    "prompt": "Bảng T có 5 dòng với G là 2, 2, NULL, NULL, 3. Output có bao nhiêu hàng và COUNT(G) ở nhóm NULL là gì?",
+    "choices": [
+      "4 hàng, COUNT(G) = 2",
+      "2 hàng, không có nhóm NULL",
+      "3 hàng, COUNT(G) = 0",
+      "3 hàng, COUNT(G) = 2"
+    ],
+    "answer": 2,
+    "explanation": "GROUP BY gom các giá trị NULL vào một nhóm; COUNT(G) không đếm NULL. Hai nhóm thường là 2 và 3.",
+    "context": "SELECT G, COUNT(G) FROM T GROUP BY G;"
+  },
+  {
+    "id": "HK30",
+    "topic": "sql",
+    "prompt": "Bảng A có Id 1, 2, 3; B có Id 2, NULL. Kết quả của A.Id NOT IN (SELECT Id FROM B) là gì?",
+    "choices": [
+      "1 và 3",
+      "Chỉ 2",
+      "Không có Id nào",
+      "Cả ba Id"
+    ],
+    "answer": 2,
+    "explanation": "2 gặp match nên NOT IN FALSE. 1 và 3 không gặp match nhưng gặp NULL nên UNKNOWN. WHERE không giữ UNKNOWN."
+  },
+  {
+    "id": "HK31",
+    "topic": "sql",
+    "prompt": "Bảng A có Id 1, 2, NULL và B chứa 2, NULL. Truy vấn bên dưới trả về giá trị nào?",
+    "choices": [
+      "Chỉ 1",
+      "1 và NULL",
+      "Không có gì",
+      "Chỉ 2"
+    ],
+    "answer": 1,
+    "explanation": "A.Id 1 và NULL đều không có hàng B làm điều kiện bằng nhau TRUE. Giá trị 2 có match. NULL = NULL cho UNKNOWN.",
+    "context": "SELECT A.Id FROM A\nWHERE NOT EXISTS (SELECT 1 FROM B WHERE B.Id = A.Id);"
+  },
+  {
+    "id": "HK32",
+    "topic": "sql",
+    "prompt": "Một truy vấn con trả tập rỗng. Với giá trị x=10, cặp (x > ANY(tập), x > ALL(tập)) là gì?",
+    "choices": [
+      "(FALSE, TRUE)",
+      "(TRUE, FALSE)",
+      "(UNKNOWN, UNKNOWN)",
+      "(FALSE, FALSE)"
+    ],
+    "answer": 0,
+    "explanation": "ANY cần ít nhất một phép so sánh TRUE. ALL không có phản ví dụ khi tập rỗng. So sánh x với MAX của tập rỗng lại cho UNKNOWN."
+  },
+  {
+    "id": "HK33",
+    "topic": "sql",
+    "prompt": "Cần tìm nhân viên lương vượt mức trung bình của phòng mình. Phần nào phải có trong truy vấn con lấy AVG, biết E là nhân viên đang xét?",
+    "choices": [
+      "WHERE I.Ssn = E.Ssn",
+      "WHERE I.Dno <> E.Dno",
+      "Không có điều kiện tương quan",
+      "WHERE I.Dno = E.Dno"
+    ],
+    "answer": 3,
+    "explanation": "Khóa tương quan là mã phòng; đối chiếu Ssn chỉ lấy chính người đó, còn bỏ tương quan lấy trung bình toàn công ty."
+  },
+  {
+    "id": "HK34",
+    "topic": "sql",
+    "prompt": "Trả về người tham gia tất cả dự án P của phòng 4. Chọn diễn giải đúng của mẫu phủ định kép.",
+    "choices": [
+      "Không tồn tại dự án phòng 4 mà không có lượt tham gia của người đó",
+      "Tồn tại dự án phòng 4 mà người đó tham gia",
+      "Không tồn tại dự án phòng 4 mà người đó tham gia",
+      "Tồn tại dự án phòng 4 mà người đó chưa tham gia"
+    ],
+    "answer": 0,
+    "explanation": "Lượng từ mọi tương đương không có phản ví dụ. Nếu phòng 4 không có dự án, điều kiện đúng với mọi ứng viên của truy vấn ngoài."
+  },
+  {
+    "id": "HK35",
+    "topic": "sql",
+    "prompt": "A lương 10 có hai người phụ thuộc; B lương 10 có một người phụ thuộc; C lương 20 không có. Muốn tổng lương mỗi nhân viên có người phụ thuộc đúng một lần, chọn cách nào?",
+    "choices": [
+      "JOIN rồi SUM(Salary), tổng 30",
+      "JOIN rồi SUM(DISTINCT Salary), tổng 10",
+      "Lọc EMPLOYEE bằng EXISTS rồi SUM(Salary), tổng 20",
+      "SUM(Salary) toàn bộ, tổng 40"
+    ],
+    "answer": 2,
+    "explanation": "EXISTS kiểm ít nhất một hàng con mà không nhân hàng nhân viên. DISTINCT trên Salary lại gộp hai người khác nhau cùng lương."
+  },
+  {
+    "id": "HK36",
+    "topic": "sql",
+    "prompt": "Mã phiếu đổi ở bảng cha thì bảng mượn phải đồng bộ. Khi còn bảng mượn tham chiếu, thao tác xóa cha phải bị chặn. Chọn FK phù hợp theo dialect có RESTRICT.",
+    "choices": [
+      "ON UPDATE RESTRICT và ON DELETE CASCADE ở bảng con",
+      "ON UPDATE CASCADE và ON DELETE RESTRICT ở bảng con",
+      "ON UPDATE CASCADE và ON DELETE CASCADE ở bảng cha",
+      "ON UPDATE SET NULL và ON DELETE RESTRICT ở bảng con"
+    ],
+    "answer": 1,
+    "explanation": "CASCADE đồng bộ khóa khi cập nhật. RESTRICT cấm xóa cha đang được tham chiếu. Hành động gắn với FK ở bảng con."
+  },
+  {
+    "id": "HK37",
+    "topic": "sql",
+    "prompt": "Dòng lương là 90, 90, 80, 70, NULL. Truy vấn nào cho mức lương phân biệt cao thứ hai?",
+    "choices": [
+      "SELECT MIN(Salary) FROM E",
+      "SELECT MAX(Salary) FROM E WHERE Salary < (SELECT MAX(Salary) FROM E)",
+      "SELECT AVG(Salary) FROM E",
+      "SELECT MAX(Salary) FROM E WHERE Salary <= (SELECT MAX(Salary) FROM E)"
+    ],
+    "answer": 1,
+    "explanation": "Điều kiện < loại mọi hàng có mức cao nhất, rồi MAX chọn 80. <= giữ 90; MIN và AVG giải mục tiêu khác."
+  },
+  {
+    "id": "HK38",
+    "topic": "advanced-sql",
+    "prompt": "Trong SQL Server, một câu UPDATE cập nhật 12 hàng. Trigger cần ghi mỗi cặp lương cũ/mới. Phương án nào đúng?",
+    "choices": [
+      "Đọc cả inserted và deleted, ghép bằng khóa bất biến, INSERT … SELECT vào audit",
+      "Gán lương từ inserted vào một biến rồi chỉ ghi một dòng",
+      "Đọc deleted để lấy cả giá trị trước và sau UPDATE",
+      "Dùng @@ROWCOUNT để suy ra từng cặp lương cũ và mới"
+    ],
+    "answer": 0,
+    "explanation": "SQL Server có hai bảng logic nhiều hàng cho UPDATE. Một biến hoặc số hàng không chứa đủ các cặp giá trị."
+  },
+  {
+    "id": "HK39",
+    "topic": "keys",
+    "prompt": "R(A,B,C,D,E), F={A→B, B→C, CD→E}. Bao đóng (AD)⁺ là gì?",
+    "choices": [
+      "ABCD",
+      "ADE",
+      "ABD",
+      "ABCDE"
+    ],
+    "answer": 3,
+    "explanation": "Từ A lấy B, từ B lấy C. Lúc này có cả C và D, suy thêm E. Cần lặp FD tới khi ổn định."
+  },
+  {
+    "id": "HK40",
+    "topic": "keys",
+    "prompt": "R(A,B,C,D), F={A→B, B→A, C→D}. Tập toàn bộ khóa ứng viên là gì?",
+    "choices": [
+      "{AC, BC, ABC}",
+      "{A, B, C}",
+      "{ABC}",
+      "{AC, BC}"
+    ],
+    "answer": 3,
+    "explanation": "C có mặt trong mọi khóa. AC và BC đủ, bỏ từng cột đều thiếu. ABC chứa khóa nhỏ hơn nên chỉ là superkey."
+  },
+  {
+    "id": "HK41",
+    "topic": "keys",
+    "prompt": "F={A→B,B→C} và G={A→B,A→C}. Kết luận nào đúng?",
+    "choices": [
+      "F và G tương đương",
+      "G suy ra F, F không suy ra G",
+      "F suy ra G, G không suy ra F",
+      "Hai tập không suy ra nhau theo cả hai chiều"
+    ],
+    "answer": 2,
+    "explanation": "Theo F, A⁺ có B,C. Theo G, B⁺ chỉ có B, nên thiếu B→C. Tương đương cần cả hai chiều."
+  },
+  {
+    "id": "HK42",
+    "topic": "normalization",
+    "prompt": "R(A,B,C) đã ở 1NF; F={AB→C,C→B}. Chọn dạng chuẩn cao nhất.",
+    "choices": [
+      "BCNF",
+      "3NF",
+      "2NF",
+      "1NF"
+    ],
+    "answer": 1,
+    "explanation": "Khóa AB và AC. C→B có vế trái C không là siêu khóa, nhưng B prime nên vượt kiểm tra 3NF và trượt BCNF."
+  },
+  {
+    "id": "HK43",
+    "topic": "normalization",
+    "prompt": "R(A,B,C), F={AB→C,C→B}. Phân rã thành AC và BC. Nhận định đúng?",
+    "choices": [
+      "Lossless và bảo toàn tất cả FD",
+      "Lossy, bảo toàn tất cả FD",
+      "Lossless, không bảo toàn AB→C",
+      "Lossy vì C không là khóa của R"
+    ],
+    "answer": 2,
+    "explanation": "Giao C suy ra BC nên lossless. Hợp FD chiếu chỉ có C→B và các FD tầm thường, không suy được AB→C."
+  },
+  {
+    "id": "HK44",
+    "topic": "normalization",
+    "prompt": "Bảng GHI_DANH lưu (MaSV,MaLop,TenLop). Khi xóa sinh viên cuối của L05, hệ thống mất luôn tên L05. Đây là hiện tượng nào?",
+    "choices": [
+      "Dị thường xóa",
+      "Dị thường thêm",
+      "Dị thường cập nhật",
+      "Vi phạm toàn vẹn tham chiếu chắc chắn"
+    ],
+    "answer": 0,
+    "explanation": "Xóa một sự kiện ghi danh làm mất dữ kiện độc lập về lớp. Muốn lưu lớp độc lập, tách bảng LOP theo MaLop."
+  },
+  {
+    "id": "HK45",
+    "topic": "storage",
+    "prompt": "File sắp vật lý theo ngày nhập, có nhiều hàng cùng ngày. Mã xác nhận duy nhất, không phải trường sắp xếp. Hai index tương ứng là gì?",
+    "choices": [
+      "Primary trên ngày; clustering trên mã",
+      "Secondary trên cả hai",
+      "Primary trên cả hai vì mã duy nhất",
+      "Clustering trên ngày; secondary trên mã"
+    ],
+    "answer": 3,
+    "explanation": "Ngày là trường sắp xếp không khóa. Chỉ mục mã dùng trường không sắp xếp. Tính duy nhất riêng không đủ để gọi là primary index trong mô hình giáo trình."
+  },
+  {
+    "id": "HK46",
+    "topic": "storage",
+    "prompt": "Có 6.000 record, R=96 byte, block 1.024 byte, unspanned. Primary sparse index có entry 16 byte. Không overhead, mỗi mức đọc một block, root chưa cache. Có bao nhiêu block dữ liệu và I/O tra một record?",
+    "choices": [
+      "563 block; 2 I/O",
+      "600 block; 2 I/O",
+      "600 block; 10 I/O",
+      "600 block; 3 I/O"
+    ],
+    "answer": 3,
+    "explanation": "bfr=10 ⇒ 600 block. Index chứa 64 entry/block: 600 entry → 10 block → 1 root. Hai index block cộng một data block."
+  },
+  {
+    "id": "HK47",
+    "topic": "security",
+    "prompt": "Kẻ không có quyền đọc tệp điểm mà không sửa hay làm gián đoạn dịch vụ. Trụ cột bị vi phạm trực tiếp là gì?",
+    "choices": [
+      "Availability",
+      "Integrity",
+      "Confidentiality",
+      "Durability"
+    ],
+    "answer": 2,
+    "explanation": "Hành vi lộ dữ liệu thuộc bí mật. Vi phạm integrity cần có vấn đề về tính chính xác hoặc sửa đổi, availability liên quan khả năng phục vụ."
+  },
+  {
+    "id": "HK48",
+    "topic": "security",
+    "prompt": "Chính sách quyết định truy cập qua nhãn Secret, Confidential, Unclassified do hệ thống bắt buộc. Mô hình nào được mô tả?",
+    "choices": [
+      "DAC",
+      "MAC",
+      "RBAC thuần túy",
+      "Chỉ authentication"
+    ],
+    "answer": 1,
+    "explanation": "MAC áp dụng nhãn và clearance theo chính sách. DAC dựa vào quyền có thể cấp, RBAC dựa vào vai trò."
+  },
+  {
+    "id": "HK49",
+    "topic": "security",
+    "prompt": "Trong Bell–LaPadula đơn giản, chủ thể mức Secret muốn đọc Top Secret và ghi Confidential. Hai thao tác được phép không nếu chỉ xét clearance và quy tắc *?",
+    "choices": [
+      "Đọc được, ghi bị chặn",
+      "Cả hai bị chặn",
+      "Đọc bị chặn, ghi được",
+      "Cả hai được phép"
+    ],
+    "answer": 1,
+    "explanation": "No read up chặn đọc Top Secret. No write down chặn ghi xuống Confidential, nhằm tránh hạ mức thông tin."
+  },
+  {
+    "id": "HK50",
+    "topic": "security",
+    "prompt": "Các mũi tên đều là đường cấp SELECT hợp lệ trên cùng một bảng, A và B được phép cấp tiếp. Chủ bảng thu hồi nhánh A bằng CASCADE. Ai vẫn đọc được trong A, B, C nếu không còn nguồn quyền nào khác?",
+    "choices": [
+      "B và C",
+      "Chỉ B",
+      "Chỉ C",
+      "A và B"
+    ],
+    "answer": 0,
+    "explanation": "CASCADE loại đường qua A. C vẫn có đường hợp lệ qua B. A không có nguồn quyền khác nên mất SELECT.",
+    "context": "           CHỦ BẢNG\n            ╱   ╲\n           ↓     ↓\n           A     B\n            ╲   ╱\n             ↓ ↓\n              C"
+  }
+]

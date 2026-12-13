@@ -1,0 +1,184 @@
+[
+  {
+    "id": "CP01",
+    "topic": "concepts",
+    "prompt": "Quản trị viên sửa quyền của giảng viên, còn giảng viên chỉ được xem sinh viên lớp mình. Hai khái niệm nào được áp dụng?",
+    "choices": [
+      "Tổ chức block và bậc của bảng",
+      "Kiểm soát quyền và nhiều khung nhìn",
+      "Phụ thuộc hàm và phép chia",
+      "Độc lập vật lý và clustering index"
+    ],
+    "answer": 1,
+    "explanation": "Phân quyền xác định ai được xem gì; các nhóm người dùng có thể dùng khung nhìn dữ liệu khác nhau."
+  },
+  {
+    "id": "CP02",
+    "topic": "architecture",
+    "prompt": "Ứng dụng truy cập VIEW V. Sau khi nhà thiết kế thêm thuộc tính vào bảng toàn cục, V vẫn giữ cùng cột và ý nghĩa. Đây là ví dụ gì?",
+    "choices": [
+      "Độc lập dữ liệu vật lý",
+      "Dữ liệu dẫn xuất",
+      "Thay đổi schema ngoài",
+      "Độc lập dữ liệu logic"
+    ],
+    "answer": 3,
+    "explanation": "Schema conceptual thay đổi trong khi external view giữ nguyên. Index hay tổ chức file mới là thay đổi internal."
+  },
+  {
+    "id": "CP03",
+    "topic": "er-concepts",
+    "prompt": "Trong ký pháp Chen, thuộc tính ĐiệnThoại có thể có nhiều giá trị cho một khách hàng. Biểu diễn thông thường là gì?",
+    "choices": [
+      "Elip nét đứt",
+      "Hình thoi đôi",
+      "Elip đôi",
+      "Gạch chân"
+    ],
+    "answer": 2,
+    "explanation": "Elip đôi ký hiệu thuộc tính đa trị. Elip nét đứt thường dùng cho thuộc tính dẫn xuất."
+  },
+  {
+    "id": "CP04",
+    "topic": "erd",
+    "prompt": "Mỗi nhân viên có đúng một nhóm chính. Mỗi nhóm có từ 1 đến nhiều nhân viên. Theo min–max, nhóm và nhân viên lần lượt là gì?",
+    "choices": [
+      "(1,N), (1,1)",
+      "(0,N), (1,1)",
+      "(1,1), (1,N)",
+      "(0,1), (1,N)"
+    ],
+    "answer": 0,
+    "explanation": "Cố định từng nhóm để đếm nhân viên, rồi cố định một nhân viên để đếm nhóm. Cả hai phía đều toàn phần."
+  },
+  {
+    "id": "CP05",
+    "topic": "eerd",
+    "prompt": "Một tài khoản có thể chưa được cấp vai trò. Nếu có, nó chỉ được thuộc đúng một trong hai loại. Chọn ràng buộc.",
+    "choices": [
+      "Total + disjoint",
+      "Partial + overlapping",
+      "Total + overlapping",
+      "Partial + disjoint"
+    ],
+    "answer": 3,
+    "explanation": "Chưa có vai trò là partial. Tối đa một vai trò là disjoint."
+  },
+  {
+    "id": "CP06",
+    "topic": "relational",
+    "prompt": "Bảng đăng ký có PK (SinhVien,Lop). Hai dòng trùng SinhVien nhưng lớp khác nhau. Kết luận nào đúng nhất khi chỉ xét PK?",
+    "choices": [
+      "Vi phạm vì SinhVien lặp",
+      "Hợp lệ nếu mỗi cặp khác nhau và không có NULL",
+      "Vi phạm nếu có nhiều lớp",
+      "Hợp lệ kể cả khi Lop NULL"
+    ],
+    "answer": 1,
+    "explanation": "Khóa ghép kiểm cả cặp. Mọi thành phần khóa chính phải không NULL."
+  },
+  {
+    "id": "CP07",
+    "topic": "mapping",
+    "prompt": "Sinh viên và môn có quan hệ M:N đăng ký một lần mỗi cặp, mỗi lượt có NgàyĐăngKý. Đặt ngày ở đâu?",
+    "choices": [
+      "Bảng SINH_VIEN",
+      "Bảng MON",
+      "Bảng DANG_KY với PK ghép hai FK",
+      "Bảng ngày riêng, không cần FK"
+    ],
+    "answer": 2,
+    "explanation": "Ngày phụ thuộc vào cặp sinh viên và môn. Cặp FK là định danh lượt khi đặc tả chỉ cho một lượt mỗi cặp."
+  },
+  {
+    "id": "CP08",
+    "topic": "algebra",
+    "prompt": "R(A)={1,2,3}, S(A)={2,4}. Giá trị của S − R là gì?",
+    "choices": [
+      "{4}",
+      "{1,3}",
+      "{2}",
+      "{1,3,4}"
+    ],
+    "answer": 0,
+    "explanation": "Lấy từ toán hạng trái S rồi loại gì xuất hiện trong R. Hiệu có hướng."
+  },
+  {
+    "id": "CP09",
+    "topic": "sql",
+    "prompt": "WITH Q AS (...) tạo tập đầu vào rỗng cho SELECT COUNT(*), SUM(X) FROM Q. Biết không có GROUP BY, output nào đúng?",
+    "choices": [
+      "Không có hàng",
+      "Một hàng (0,0)",
+      "Một hàng (0, NULL)",
+      "Một hàng (NULL,NULL)"
+    ],
+    "answer": 2,
+    "explanation": "Tổng hợp toàn cục vẫn tạo một hàng. COUNT đếm 0; SUM trả NULL khi không có giá trị hợp lệ."
+  },
+  {
+    "id": "CP10",
+    "topic": "advanced-sql",
+    "prompt": "Cần gọi một đối tượng SQL Server trong FROM, truyền mã phòng và nhận bảng kết quả. Dùng gì?",
+    "choices": [
+      "DML trigger",
+      "Cursor chưa OPEN",
+      "Stored procedure gọi với EXEC ngay trong FROM",
+      "Table-valued function"
+    ],
+    "answer": 3,
+    "explanation": "TVF là nguồn bảng có tham số. Trigger do sự kiện, stored procedure gọi riêng, cursor dùng để duyệt."
+  },
+  {
+    "id": "CP11",
+    "topic": "keys",
+    "prompt": "F có B→C và C→D. Đề cho bảng hiện tại không có trùng giá trị A. FD nào chắc chắn suy được từ F?",
+    "choices": [
+      "B→D",
+      "A→B",
+      "D→B",
+      "A→D"
+    ],
+    "answer": 0,
+    "explanation": "B→D theo bắc cầu. Dữ liệu mẫu không đủ để suy FD với A cho mọi trạng thái."
+  },
+  {
+    "id": "CP12",
+    "topic": "normalization",
+    "prompt": "R(A,B,C) có F={A→B, B→C}, A là khóa. Phân rã AB và BC có tính chất nào?",
+    "choices": [
+      "Lossless nhưng không bảo toàn FD",
+      "Lossless và bảo toàn FD",
+      "Lossy nhưng bảo toàn FD",
+      "Lossy và không bảo toàn FD"
+    ],
+    "answer": 1,
+    "explanation": "Giao B suy ra BC. A→B và B→C đều nằm trong một quan hệ con tương ứng."
+  },
+  {
+    "id": "CP13",
+    "topic": "storage",
+    "prompt": "Block 512 byte, record 60 byte, 100 record, unspanned và bỏ qua overhead. Cần mấy data block?",
+    "choices": [
+      "12",
+      "11",
+      "8",
+      "13"
+    ],
+    "answer": 3,
+    "explanation": "floor(512/60)=8 record một block. ceil(100/8)=13. Công thức tổng byte chia block áp dụng cho spanned lý tưởng."
+  },
+  {
+    "id": "CP14",
+    "topic": "security",
+    "prompt": "Yêu cầu sinh viên nhập mật khẩu và MFA, sau đó chỉ được xem điểm của chính mình. Hai bước lần lượt là gì?",
+    "choices": [
+      "Authorization, authentication",
+      "Audit, recovery",
+      "Authentication, authorization",
+      "Confidentiality, availability"
+    ],
+    "answer": 2,
+    "explanation": "Bước đầu xác minh danh tính. Bước sau thiết lập phạm vi dữ liệu mà danh tính được xem."
+  }
+]

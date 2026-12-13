@@ -1,4 +1,19 @@
-# Database Learning Lab
+# Database Studio · HK261
+
+**Mở [docs/index.html](docs/index.html) để học từ Chương 1.** Bản web chạy offline ngay trong trình duyệt. Tiến độ học, câu sai và lượt thi thử được lưu trên trình duyệt đang dùng.
+
+| Khu học tập | Nội dung |
+|---|---|
+| Bản đồ kiến thức | 7 chương và 14 bài theo thứ tự, trọng số và tên chủ đề của ma trận HK261 |
+| Bài học | Lý thuyết từ đầu, ví dụ đã giải, bảng bẫy, bài tự thử và một câu kiểm tra cuối bài |
+| Phòng luyện | 64 câu mới, gồm 14 câu cuối bài và 50 câu của đề mô phỏng |
+| Thi thử | 50 câu theo ma trận trong 90 phút, đánh dấu câu, lưu phiên và chấm theo chương |
+| Sổ câu sai | Làm lại câu sai bắt gặp khi luyện và thi thử |
+| Ôn tập & hai tờ A4 | Mẫu câu từ 7 bản BK-LMS, checklist và nội dung gợi ý để tra nhanh |
+
+Bản HK261 lấy thể thức và số câu từ `FinalExam_Matrix_261.pdf`. Ba Quiz và bốn Practice Exercise trong `Quiz_Ontap` là mẫu cách đặt câu hỏi. Bố cục trang tham khảo cách tổ chức bản đồ, lab và phòng luyện từ [LearningByMySelf](https://github.com/thinhlc137/LearningByMySelf). Nguồn bài mới đặt trong [lessons/hk261](lessons/hk261). Chạy `python tools/build.py` sau khi sửa bài, ma trận hoặc ngân hàng câu hỏi.
+
+## Thư viện bài đọc và lab CO2013
 
 **Học Database bằng tiếng Việt: hiểu bản chất, nhìn ví dụ, chạy SQL và tự giải bài.**
 
@@ -116,7 +131,7 @@ Trong **Xưởng tương tác → SQL chạy thật**, phần **Khám phá datab
 - Bài gốc có SQL chuẩn và ví dụ của nhiều DBMS; không phải mọi code block đều chạy trên SQLite.
 - `sql/company-*.sql`, `sql/anime-*.sql`, 40 lời giải SQL, 43 ví dụ S và các script Python là phần SQLite được kiểm thử; `sql/sqlserver/` dùng engine riêng.
 - `WITH CHECK OPTION`, GRANT/REVOKE, procedure/function/cursor/T-SQL trigger/THROW dùng SQL Server trong phần mới; ASSERTION/domain chuẩn được giải thích kèm giới hạn hỗ trợ.
-- Trọng số/hình thức thi trong DB-Final phản ánh ghi chú người dùng cung cấp; project không có thông báo gốc để xác nhận cho kỳ hiện tại.
+- DB-Final giữ nguyên ghi chú HK252. Trọng số và thể thức HK261 có trong [trang ôn thi](lessons/hk261/revision.md).
 - Một số điểm dễ nhầm đã có **[chú giải & nguồn chính thức](lessons/11-corrections-and-sources.md)**. Hai PPTX 4A/4B đã được đối chiếu; các PDF/quiz khác được dẫn tên trong tài liệu chưa được cung cấp.
 
 ## Cấu trúc project
